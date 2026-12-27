@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>SkillSwap — Campus Talent Exchange</title>
+    <meta
+      name="description"
+      content="SkillSwap helps students trade skills for free: teach what you know, learn what you don't."
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236d5efc'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white'%3E%E2%87%84%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+    <!-- Auth screen (shown when logged out) -->
+    <section id="auth-screen" class="auth" hidden>
+      <div class="auth-card">
+        <div class="brand-block">
+          <div class="logo" aria-hidden="true">⇄</div>
+          <h1>SkillSwap</h1>
+          <p class="tagline">
+            Campus talent exchange — teach what you know, learn what you don't. Always free.
+          </p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Log in or sign up">
+          <button id="tab-login" class="segmented-btn is-active" type="button" role="tab" aria-selected="true">
+            Log in
+          </button>
+          <button id="tab-signup" class="segmented-btn" type="button" role="tab" aria-selected="false">
+            Sign up
+          </button>
+        </div>
+
+        <form id="login-form" class="stack" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" required placeholder="you@campus.edu" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input name="password" type="password" autocomplete="current-password" required minlength="8" />
+          </label>
+          <p class="form-error" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+          <p class="hint">Seeded demo account: <code>priya@campus.edu</code> / <code>demo1234</code></p>
+        </form>
+
+        <form id="signup-form" class="stack" novalidate hidden>
+          <label class="field">
+            <span>Name</span>
+            <input name="name" type="text" autocomplete="name" required maxlength="60" placeholder="Your full name" />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" required placeholder="you@campus.edu" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              required
+              minlength="8"
+              placeholder="At least 8 characters"
+            />
+          </label>
+          <p class="form-error" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+          <p class="hint">Free, no email confirmation, no spam. Just skills.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main app (shown when logged in) -->
+    <div id="app" class="app" hidden>
+      <header class="topbar">
+        <a class="brand" href="#/matches">
+          <span class="logo logo--small" aria-hidden="true">⇄</span>
+          <span>SkillSwap</span>
+        </a>
+
+        <nav class="tabs" aria-label="Main navigation">
+          <a class="tab" href="#/matches" data-route="matches">Matches</a>
+          <a class="tab" href="#/search" data-route="search">Search</a>
+          <a class="tab" href="#/requests" data-route="requests">
+            Requests
+            <span id="pending-badge" class="count" hidden></span>
+          </a>
+          <a class="tab" href="#/profile" data-route="profile">Profile</a>
+        </nav>
+
+        <div class="account">
+          <span id="user-chip" class="user-chip"></span>
+          <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main id="main" class="container" tabindex="-1"></main>
+    </div>
+
+    <dialog id="request-dialog" class="dialog" aria-label="Send a swap request"></dialog>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
